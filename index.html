@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <title>متابعة العبادات - رمضان</title>
+    <style>
+        :root {
+            --primary: #2c5e4f; /* أخضر رمضاني غامق */
+            --accent: #d4af37;  /* ذهبي */
+            --bg: #fdfaf5;      /* بيج فاتح جداً للراحة */
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 10px;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .header h1 { margin: 0; font-size: 22px; }
+        .header span { color: var(--accent); font-size: 14px; }
+
+        .section-title {
+            margin: 15px 10px 10px;
+            font-weight: bold;
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .card span { font-size: 16px; }
+
+        /* ستايل زر الاختيار */
+        input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .footer {
+            padding: 20px;
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent);
+            color: var(--primary);
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-send:active { transform: scale(0.98); opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🌙 مـسـابـق الـخـيـرات</h1>
+        <span>رمضان كـريـم - المتابعة اليومية</span>
+    </div>
+
+    <div class="section-title">الصلاة والقيام</div>
+    <div class="card"><span>صلاة الفجر في جماعة</span> <input type="checkbox" id="c1"></div>
+    <div class="card"><span>الصلوات الخمس في وقتها</span> <input type="checkbox" id="c2"></div>
+    <div class="card"><span>صلاة التراويح</span> <input type="checkbox" id="c3"></div>
+
+    <div class="section-title">القرآن والذكر</div>
+    <div class="card"><span>الورد القرآني اليومي</span> <input type="checkbox" id="c4"></div>
+    <div class="card"><span>أذكار الصباح والمساء</span> <input type="checkbox" id="c5"></div>
+    <div class="card"><span>الاستغفار (100 مرة فأكثر)</span> <input type="checkbox" id="c6"></div>
+
+    <div class="section-title">أعمال البر</div>
+    <div class="card"><span>صدقة اليوم</span> <input type="checkbox" id="c7"></div>
+    <div class="card"><span>بر الوالدين / صلة رحم</span> <input type="checkbox" id="c8"></div>
+
+    <div class="footer">
+        <button class="btn-send" onclick="sendToBot()">إرسال التقرير اليومي ✨</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function sendToBot() {
+            // تجميع البيانات
+            const data = {
+                "الفجر": document.getElementById('c1').checked ? "✅" : "❌",
+                "الصلوات": document.getElementById('c2').checked ? "✅" : "❌",
+                "التراويح": document.getElementById('c3').checked ? "✅" : "❌",
+                "القرآن": document.getElementById('c4').checked ? "✅" : "❌",
+                "الأذكار": document.getElementById('c5').checked ? "✅" : "❌",
+                "استغفار": document.getElementById('c6').checked ? "✅" : "❌",
+                "صدقة": document.getElementById('c7').checked ? "✅" : "❌",
+                "بر": document.getElementById('c8').checked ? "✅" : "❌"
+            };
+
+            // إرسال البيانات للبوت وإغلاق الواجهة
+            tg.sendData(JSON.stringify(data));
+        }
+    </script>
+</body>
+</html>
